@@ -14,6 +14,7 @@
     --text: #1F1E1D;
     --muted: #7A7873;
     --accent: #C96442;
+    --accent-hover: #B85738;
     --accent-soft: rgba(201, 100, 66, 0.09);
   }
 
@@ -77,9 +78,10 @@
   .wrap{
     max-width: 660px;
     margin: 0 auto;
-    padding: 104px 22px 72px;
+    padding: 104px 22px 56px;
     padding-left: max(22px, env(safe-area-inset-left));
     padding-right: max(22px, env(safe-area-inset-right));
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
   }
 
   /* ---------- 头部 ---------- */
@@ -191,13 +193,66 @@
     user-select: none;
   }
 
-  /* ---------- 页脚 ---------- */
+  /* ---------- 页脚提示 ---------- */
   .foot{
     margin: 30px 0 0;
     text-align: center;
     font-size: 12.5px;
     letter-spacing: 0.04em;
     color: #A6A29A;
+  }
+
+  /* ---------- 主按钮 ---------- */
+  .cta{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 14px 0 0;
+    padding: 17px 22px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(201, 100, 66, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform .22s cubic-bezier(.22,1,.36,1),
+                background .22s ease,
+                box-shadow .22s ease;
+    animation: rise .55s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: 720ms;
+  }
+  .cta svg{
+    width: 19px;
+    height: 19px;
+    flex: 0 0 auto;
+  }
+  .cta:hover{
+    background: var(--accent-hover);
+    box-shadow: 0 10px 26px rgba(201, 100, 66, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+  }
+  .cta:active{
+    transform: scale(0.985);
+    box-shadow: 0 4px 14px rgba(201, 100, 66, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  .cta:focus-visible{
+    outline: 2px solid rgba(201, 100, 66, 0.55);
+    outline-offset: 3px;
+  }
+
+  .cta-note{
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    color: #B3AFA7;
   }
 
   @media (max-width: 420px){
@@ -207,11 +262,12 @@
     .icon svg{ width: 17px; height: 17px; }
     .body p{ font-size: 14.5px; }
     .num{ top: 12px; right: 13px; }
+    .cta{ padding: 16px 18px; font-size: 15.5px; }
   }
 
   @media (prefers-reduced-motion: reduce){
-    .rule{ animation: none; }
-    .back-btn, .rule{ transition: none; }
+    .rule, .cta{ animation: none; }
+    .back-btn, .rule, .cta{ transition: none; }
   }
 </style>
 </head>
@@ -382,6 +438,17 @@
   </ol>
 
   <p class="foot">进群即视为同意以上全部条款</p>
+
+  <a class="cta" href="https://t.me/+Ec3AYGX5hII3MjNi" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M8 12.4l2.7 2.7L16.2 9.6"/>
+    </svg>
+    <span>确认风险，确定加入</span>
+  </a>
+
+  <p class="cta-note">点击后将跳转至 Telegram</p>
 
 </main>
 
