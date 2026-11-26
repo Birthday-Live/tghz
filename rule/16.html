@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F5">
+<title>群规</title>
+<style>
+  :root{
+    --bg: #FAF9F5;
+    --surface: #FFFFFF;
+    --border: #EAE6DE;
+    --border-strong: #DED9CE;
+    --text: #1F1E1D;
+    --muted: #7A7873;
+    --accent: #C96442;
+    --accent-soft: rgba(201, 100, 66, 0.09);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{ height: 100%; }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------- 磨砂返回按钮 ---------- */
+  .back-btn{
+    position: fixed;
+    top: max(18px, env(safe-area-inset-top));
+    left: max(18px, env(safe-area-inset-left));
+    z-index: 100;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    text-decoration: none;
+    color: #3A3936;
+    background: rgba(250, 249, 245, 0.55);
+    border: 1px solid rgba(31, 30, 29, 0.10);
+    box-shadow: 0 2px 12px rgba(31, 30, 29, 0.07),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    transition: transform .22s cubic-bezier(.22,1,.36,1),
+                background .22s ease,
+                box-shadow .22s ease;
+  }
+  .back-btn svg{
+    width: 20px;
+    height: 20px;
+    transition: transform .22s cubic-bezier(.22,1,.36,1);
+  }
+  .back-btn:hover{
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 4px 18px rgba(31, 30, 29, 0.10),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .back-btn:hover svg{ transform: translateX(-2px); }
+  .back-btn:active{ transform: scale(0.94); }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+    .back-btn{ background: rgba(250, 249, 245, 0.96); }
+  }
+
+  /* ---------- 布局 ---------- */
+  .wrap{
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 104px 22px 72px;
+    padding-left: max(22px, env(safe-area-inset-left));
+    padding-right: max(22px, env(safe-area-inset-right));
+  }
+
+  /* ---------- 头部 ---------- */
+  .eyebrow{
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1{
+    margin: 0 0 12px;
+    font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+    font-size: clamp(34px, 8vw, 44px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+
+  .sub{
+    margin: 0 0 34px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  /* ---------- 规则列表 ---------- */
+  .rules{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rule{
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+    animation: rise .55s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: calc(var(--i) * 55ms + 100ms);
+  }
+
+  .rule:hover{
+    border-color: var(--border-strong);
+    box-shadow: 0 6px 22px rgba(31, 30, 29, 0.055);
+    transform: translateY(-1px);
+  }
+
+  @keyframes rise{
+    from{ opacity: 0; transform: translateY(12px); }
+    to  { opacity: 1; transform: translateY(0); }
+  }
+
+  .icon{
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-top: 1px;
+  }
+  .icon svg{
+    width: 19px;
+    height: 19px;
+    display: block;
+  }
+
+  .body{
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-right: 26px;
+  }
+
+  .body p{
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.62;
+    letter-spacing: 0.005em;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .body strong{
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .num{
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #C3BFB5;
+    user-select: none;
+  }
+
+  /* ---------- 页脚 ---------- */
+  .foot{
+    margin: 30px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: #A6A29A;
+  }
+
+  @media (max-width: 420px){
+    .wrap{ padding-top: 92px; }
+    .rule{ padding: 14px 15px; gap: 12px; }
+    .icon{ width: 34px; height: 34px; border-radius: 10px; }
+    .icon svg{ width: 17px; height: 17px; }
+    .body p{ font-size: 14.5px; }
+    .num{ top: 12px; right: 13px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .rule{ animation: none; }
+    .back-btn, .rule{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="https://t.me/shuishui_tghzbot?start=16" aria-label="返回">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M15 18l-6-6 6-6"/>
+  </svg>
+</a>
+
+<main class="wrap">
+
+  <header>
+    <p class="eyebrow">Rules</p>
+    <h1>群规</h1>
+    <p class="sub">入群前请仔细阅读以下九条规则，进群即视为认同并遵守。</p>
+  </header>
+
+  <ol class="rules">
+
+    <!-- 1 头像 -->
+    <li class="rule" style="--i:1">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+        </svg>
+      </span>
+      <div class="body">
+        <p>必须有头像，<strong>没头像的会被清理出去</strong></p>
+      </div>
+      <span class="num">01</span>
+    </li>
+
+    <!-- 2 不许吵架 -->
+    <li class="rule" style="--i:2">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 15a2 2 0 0 1-2 2H8l-4 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/>
+          <path d="M4 3.5l16.5 16.5"/>
+        </svg>
+      </span>
+      <div class="body">
+        <p>不许吵架，要吵私聊去</p>
+      </div>
+      <span class="num">02</span>
+    </li>
+
+    <!-- 3 不许见证 -->
+    <li class="rule" style="--i:3">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M5.6 5.6l12.8 12.8"/>
+        </svg>
+      </span>
+      <div class="body">
+        <p><strong>不许见证！</strong>有关政治、宗教、幼女等违禁内容不许谈</p>
+      </div>
+      <span class="num">03</span>
+    </li>
+
+    <!-- 4 私聊谨慎 -->
+    <li class="rule" style="--i:4">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="10" width="16" height="11" rx="2.5"/>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          <circle cx="12" cy="15.5" r="1.1"/>
+        </svg>
+      </span>
+      <div class="body">
+        <p>私聊需谨慎，恶意骚扰被举报我也会踢出去</p>
+      </div>
+      <span class="num">04</span>
+    </li>
+
+    <!-- 5 猎奇血腥 -->
+    <li class="rule" style="--i:5">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.5" width="18" height="15" rx="2.5"/>
+          <circle cx="8.5" cy="9.5" r="1.4"/>
+          <path d="M20.5 16.5L15.5 11.5 10 17.5"/>
+          <path d="M3 3l18 18"/>
+        </svg>
+      </span>
+      <div class="body">
+        <p>不许在群里发猎奇、血腥的照片或者视频</p>
+      </div>
+      <span class="num">05</span>
+    </li>
+
+    <!-- 6 违法乱纪 -->
+    <li class="rule" style="--i:6">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18"/>
+          <path d="M8 21h8"/>
+          <path d="M4.5 6h15"/>
+          <path d="M4.5 6l-2.6 6a3.1 3.1 0 0 0 5.2 0z"/>
+          <path d="M19.5 6l-2.6 6a3.1 3.1 0 0 0 5.2 0z"/>
+        </svg>
+      </span>
+      <div class="body">
+        <p>不许发有关于违法乱纪的事</p>
+      </div>
+      <span class="num">06</span>
+    </li>
+
+    <!-- 7 入门谨慎 -->
+    <li class="rule" style="--i:7">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.3 4.1L2 18.3a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0z"/>
+          <path d="M12 9.5v4.2"/>
+          <circle cx="12" cy="17.4" r="0.75" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <div class="body">
+        <p>入门需谨慎，<strong>被骗本群不负责</strong></p>
+      </div>
+      <span class="num">07</span>
+    </li>
+
+    <!-- 8 禁止保存私密内容 -->
+    <li class="rule" style="--i:8">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v8.5"/>
+          <path d="M8.6 8.4L12 11.8l3.4-3.4"/>
+          <path d="M4 16v2.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V16"/>
+          <path d="M3 3l18 18"/>
+        </svg>
+      </span>
+      <div class="body">
+        <p>本群不允许通过任何手段保存私密内容</p>
+      </div>
+      <span class="num">08</span>
+    </li>
+
+    <!-- 9 退群永久清除 -->
+    <li class="rule" style="--i:9">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 3.5H7A2 2 0 0 0 5 5.5v13a2 2 0 0 0 2 2h7"/>
+          <path d="M17 8l4 4-4 4"/>
+          <path d="M21 12H10"/>
+        </svg>
+      </span>
+      <div class="body">
+        <p>入群只有一次机会，<strong>退群将永远清除</strong></p>
+      </div>
+      <span class="num">09</span>
+    </li>
+
+  </ol>
+
+  <p class="foot">进群即视为同意以上全部条款</p>
+
+</main>
+
+</body>
+</html>
